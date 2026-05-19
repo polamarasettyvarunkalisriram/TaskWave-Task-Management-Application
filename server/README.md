@@ -1,0 +1,1 @@
+create user table to add users right 
