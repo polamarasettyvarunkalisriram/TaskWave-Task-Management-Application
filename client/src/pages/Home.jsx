@@ -1,31 +1,34 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+
 import {
-    FaTachometerAlt,
-    FaUser,
     FaUsers,
     FaBell,
-    FaSignOutAlt,
     FaTasks,
     FaExclamationTriangle,
     FaCalendarTimes,
     FaClock,
     FaSpinner,
-    FaCheckCircle,
-    FaPlusCircle
+    FaCheckCircle
 } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+
 import Slidernavbar from "../components/Slidernavbar";
+
 const Home = () => {
+
     const [user, setuser] = useState({});
     const [task, settask] = useState({});
-
     const [employeedata, setemployeedata] = useState({});
-    const navigate = useNavigate();
+
+    // Login User
     useEffect(() => {
+
         const getlogindetails = async () => {
+
             try {
+
                 const token = localStorage.getItem("token");
+
                 const result = await axios.get(
                     "http://localhost:9700/logindetails",
                     {
@@ -34,18 +37,29 @@ const Home = () => {
                         },
                     }
                 );
+
                 setuser(result.data.data);
+
             } catch (err) {
+
                 console.log(err);
+
             }
         };
+
         getlogindetails();
 
     }, []);
+
+    // Task Data
     useEffect(() => {
+
         const gettaskdetails = async () => {
+
             try {
+
                 const token = localStorage.getItem("token");
+
                 const result = await axios.get(
                     "http://localhost:9700/taskdata",
                     {
@@ -54,196 +68,334 @@ const Home = () => {
                         },
                     }
                 );
+
                 settask(result.data.data);
+
             } catch (err) {
+
                 console.log(err);
+
             }
         };
+
         gettaskdetails();
 
     }, []);
-    const logout = async () => {
-        try {
-            const result = await axios.get('http://localhost:9700/logout');
-            if (result.data.status === 1) {
-                localStorage.removeItem('token');
-                alert("Logout successful");
-                navigate("/");
-            }
-        }
-        catch (err) {
-            console.log(err);
-        }
-    }
+
+    // Employee Data
     useEffect(() => {
+
         const getdetails = async () => {
+
             try {
+
                 const result = await axios.get(
-                    "http://localhost:9700/getdetails")
+                    "http://localhost:9700/getdetails"
+                );
+
                 if (result.data.status === 1) {
-                    setemployeedata(result.data.data)
+
+                    setemployeedata(result.data.data);
+
                 }
 
-            }
-            catch (err) {
+            } catch (err) {
+
                 console.log(err);
+
             }
-        }
-        getdetails()
-    }, [])
+        };
+
+        getdetails();
+
+    }, []);
+
+    // Card Component
+    const DashboardCard = ({
+        icon,
+        number,
+        title,
+        bgColor
+    }) => {
+
+        return (
+
+            <div className="col-lg-3 col-md-6 col-sm-12">
+
+                <div
+                    className="bg-white rounded-4 shadow-sm p-4 d-flex align-items-center justify-content-between"
+                    style={{
+                        minHeight: "120px",
+                        border: "1px solid #f1f5f9"
+                    }}
+                >
+
+                    <div
+                        className="d-flex align-items-center justify-content-center rounded-circle"
+                        style={{
+                            width: "65px",
+                            height: "65px",
+                            background: bgColor
+                        }}
+                    >
+                        {icon}
+                    </div>
+
+                    <div className="text-end">
+
+                        <h4
+                            className="fw-bold mb-1"
+                            style={{
+                                color: "#111827"
+                            }}
+                        >
+                            {number}
+                        </h4>
+
+                        <p
+                            className="mb-0"
+                            style={{
+                                color: "#6b7280",
+                                fontSize: "15px"
+                            }}
+                        >
+                            {title}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        );
+    };
+
     return (
+
         <div className="d-flex">
 
             <Slidernavbar />
 
-            {/* Main Content */}
-            {
-                user.roles === "user" ?
+            <div
+                style={{
+                    marginLeft: "260px",
+                    width: "100%",
+                    minHeight: "100vh",
+                    background: "#f3f4f6",
+                    padding: "30px"
+                }}
+            >
 
-                    <div
+                {/* Heading */}
+                <div className="mb-4">
+
+                    <h2
+                        className="fw-bold"
                         style={{
-                            marginLeft: "260px",
-                            padding: "25px",
-                            width: "100%",
-                            background: "#f4f6f9",
-                            minHeight: "100vh"
+                            color: "#111827"
                         }}
                     >
+                        Dashboard
+                    </h2>
 
-                        <h4 className="mb-4 fw-bold">
-                            Task Overview
-                        </h4>
-
-                        <div className="d-flex flex-wrap gap-4">
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaTasks size={22} className="text-primary mb-2" />
-                                <h6>All Tasks</h6>
-                                <h4>{task.taskcount}</h4>
-                            </div>
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaExclamationTriangle size={22} className="text-danger mb-2" />
-                                <h6>Overdue</h6>
-                                <h4>5</h4>
-                            </div>
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaCalendarTimes size={22} className="text-warning mb-2" />
-                                <h6>No Deadline</h6>
-                                <h4>3</h4>
-                            </div>
-
-                        </div>
-
-                        <div className="d-flex flex-wrap gap-4 mt-4">
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaClock size={22} className="text-secondary mb-2" />
-                                <h6>Pending</h6>
-                                <h4>7</h4>
-                            </div>
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaSpinner size={22} className="text-info mb-2" />
-                                <h6>In Progress</h6>
-                                <h4>6</h4>
-                            </div>
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaCheckCircle size={22} className="text-success mb-2" />
-                                <h6>Completed</h6>
-                                <h4>9</h4>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    :
-
-                    <div
+                    <p
                         style={{
-                            marginLeft: "260px",
-                            padding: "25px",
-                            width: "100%",
-                            background: "#f4f6f9",
-                            minHeight: "100vh"
+                            color: "#6b7280"
                         }}
                     >
+                        Welcome back, {user.name}
+                    </p>
 
-                        <h4 className="mb-4 fw-bold">
-                            Admin Dashboard
-                        </h4>
+                </div>
 
-                        <div className="d-flex flex-wrap gap-4">
+                {/* USER DASHBOARD */}
+                {
+                    user.roles === "user" ?
 
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaUsers size={22} className="text-primary mb-2" />
-                                <h6>Employees</h6>
-                                <h4>{employeedata.Employeecount}</h4>
-                            </div>
+                        <div className="row g-4">
 
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaTasks size={22} className="text-primary mb-2" />
-                                <h6>My Tasks</h6>
-                                <h4>24</h4>
-                            </div>
+                            <DashboardCard
+                                icon={
+                                    <FaTasks
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number={task.taskcount || 0}
+                                title="All Tasks"
+                                bgColor="#6366F1"
+                            />
 
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaExclamationTriangle size={22} className="text-danger mb-2" />
-                                <h6>Overdue</h6>
-                                <h4>5</h4>
-                            </div>
+                            <DashboardCard
+                                icon={
+                                    <FaExclamationTriangle
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="5"
+                                title="Overdue"
+                                bgColor="#EF4444"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaCalendarTimes
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="3"
+                                title="No Deadline"
+                                bgColor="#F59E0B"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaClock
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="7"
+                                title="Pending"
+                                bgColor="#3B82F6"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaSpinner
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="6"
+                                title="In Progress"
+                                bgColor="#8B5CF6"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaCheckCircle
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="9"
+                                title="Completed"
+                                bgColor="#10B981"
+                            />
 
                         </div>
 
-                        <div className="d-flex flex-wrap gap-4 mt-4">
+                        :
 
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaCalendarTimes size={22} className="text-secondary mb-2" />
-                                <h6>No Deadline Task</h6>
-                                <h4>7</h4>
-                            </div>
+                        // ADMIN DASHBOARD
+                        <div className="row g-4">
 
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaClock size={22} className="text-info mb-2" />
-                                <h6>Due Today</h6>
-                                <h4>6</h4>
-                            </div>
+                            <DashboardCard
+                                icon={
+                                    <FaUsers
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number={
+                                    employeedata.Employeecount || 0
+                                }
+                                title="Employees"
+                                bgColor="#6366F1"
+                            />
 
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaBell size={22} className="text-warning mb-2" />
-                                <h6>Notifications</h6>
-                                <h4>9</h4>
-                            </div>
+                            <DashboardCard
+                                icon={
+                                    <FaTasks
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="24"
+                                title="My Tasks"
+                                bgColor="#3B82F6"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaExclamationTriangle
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="5"
+                                title="Overdue"
+                                bgColor="#EF4444"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaCalendarTimes
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="7"
+                                title="No Deadline"
+                                bgColor="#F59E0B"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaClock
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="6"
+                                title="Due Today"
+                                bgColor="#0EA5E9"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaBell
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="9"
+                                title="Notifications"
+                                bgColor="#EC4899"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaSpinner
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="7"
+                                title="Pending"
+                                bgColor="#8B5CF6"
+                            />
+
+                            <DashboardCard
+                                icon={
+                                    <FaCheckCircle
+                                        size={28}
+                                        color="white"
+                                    />
+                                }
+                                number="9"
+                                title="Completed"
+                                bgColor="#10B981"
+                            />
 
                         </div>
+                }
 
-                        <div className="d-flex flex-wrap gap-4 mt-4">
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaSpinner size={22} className="text-secondary mb-2" />
-                                <h6>Pending</h6>
-                                <h4>7</h4>
-                            </div>
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaClock size={22} className="text-info mb-2" />
-                                <h6>In Progress</h6>
-                                <h4>6</h4>
-                            </div>
-
-                            <div className="card shadow-sm p-3 task-card" style={{ width: "220px" }}>
-                                <FaCheckCircle size={22} className="text-success mb-2" />
-                                <h6>Completed</h6>
-                                <h4>9</h4>
-                            </div>
-
-                        </div>
-
-                    </div>
-            }
+            </div>
 
         </div>
     );
