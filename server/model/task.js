@@ -44,7 +44,7 @@ const tasksbyid = async (user_id) => {
 }
 const alldata = async (user_id) => {
   try {
-    const sql = 'select count(*) as taskcount from task where assigned_to=? roles='users'';
+    const sql = 'select count(*) as taskcount from task where assigned_to=?';
     const [rows] = await db.execute(sql, [user_id]);
     return rows;
   }

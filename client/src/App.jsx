@@ -1,12 +1,13 @@
 import React from 'react'
 import Home from './pages/Home'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Router, Routes } from 'react-router-dom'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Mangeruser from './pages/Mangeruser'
 import Adduser from './components/Adduser'
 import Task from './pages/Task'
 import Alltask from './pages/Alltask'
+import Edit from './components/Edit'
 const App = () => {
   return (
     <div>
@@ -19,6 +20,7 @@ const App = () => {
           <Route path='/adduser' element={<Adduser/>}></Route>
           <Route path='/task' element={<Task/>}></Route>
           <Route path='/alltask' element={<Alltask/>}></Route>
+          <Route path='/edit/:id' element={<Edit/>}></Route>
         </Routes>
       </BrowserRouter>
     </div>

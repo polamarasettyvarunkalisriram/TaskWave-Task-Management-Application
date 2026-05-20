@@ -18,7 +18,7 @@ const Adduser = () => {
             const result=await axios.post('http://localhost:9700/register',formdata)
             if(result.data.status===1){
                 alert('add user')
-                navigate('/register')
+                navigate('/Manageuser')
                 
             }
         }
@@ -35,7 +35,7 @@ const Adduser = () => {
                 background: "#f4f6f9"
             }}
         >
-
+            <form onSubmit={useraddsubmit}>
             <div
                 className="card shadow-lg border-0 p-4 rounded-4"
                 style={{ width: "450px" }}
@@ -159,6 +159,7 @@ const Adduser = () => {
                     </button>
                 </div>
             </div>
+            </form>
         </div>
     )
 }

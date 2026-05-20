@@ -11,9 +11,10 @@ import {
   FaTrash,
 } from "react-icons/fa";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Alltask = () => {
-
+  const navigate=useNavigate();
         const [taskdata,settaskdata]=useState([]);
 const [totaltask, settotaltask] = useState(0);
         useEffect(()=>{
@@ -75,7 +76,7 @@ const [totaltask, settotaltask] = useState(0);
           </div>
 
           <button
-            className="btn text-white fw-semibold px-4 py-3"
+            className="btn text-white fw-semibold px-4 py-3" onClick={()=>{navigate('/adduser')}}
             style={{
               borderRadius: "18px",
               background:

@@ -21,11 +21,29 @@ const Mangeruser = () => {
         }
         getuserlist();
     },[])
+    const delte=async(id)=>{
+            try{
+                const result=await axios.delete(`http://localhost:9700/delete/${id}`)
+                if(result.data.status===1){
+                              alert('User Deleted Successfully');
+                              setuser((prevUser) =>
+                prevUser.filter(
+                    (item) => item.user_id !== id
+                )
+            );
+
+                     getuserlist();
+                }
+            }
+            catch(err){
+                console.log('error',err)
+            }
+        }
   return (
 
     <div className="d-flex">
 
-      <Slidernavbar />
+      <Slidernavbar />     
 
       <div
         style={{
@@ -110,11 +128,11 @@ const Mangeruser = () => {
 
               <td className="text-center">
 
-                <button className="btn btn-sm btn-warning me-2">
+                <button className="btn btn-sm btn-warning me-2" onClick={()=>navigate(`/edit/${item.user_id}`)}>
                   <FaEdit />
                 </button>
 
-                <button className="btn btn-sm btn-danger">
+                <button className="btn btn-sm btn-danger" onClick={()=>delte(item.user_id)}>
                   <FaTrash />
                 </button>
 
